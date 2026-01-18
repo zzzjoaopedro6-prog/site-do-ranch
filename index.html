@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Quintal do Ranch</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#0f6d2f; /* verde */
+}
+
+.container{
+  background:#000;
+  color:#fff;
+  max-width:700px;
+  margin:20px auto;
+  padding:20px;
+  border-radius:12px;
+}
+
+h1,h2,h3{
+  text-align:center;
+  color:#f2c94c;
+}
+
+.categoria{
+  margin-top:25px;
+}
+
+.item{
+  border-bottom:1px solid #444;
+  padding:10px 0;
+}
+
+.nome{
+  font-weight:bold;
+}
+
+.opcoes{
+  display:flex;
+  gap:10px;
+  margin-top:5px;
+}
+
+.opcoes button{
+  flex:1;
+  padding:6px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  background:#555;
+  color:#fff;
+}
+
+.opcoes button.ativo{
+  background:#27ae60;
+}
+
+.quantidade{
+  width:60px;
+  margin-top:5px;
+}
+
+.total{
+  font-size:22px;
+  text-align:center;
+  margin-top:20px;
+  color:#2ecc71;
+}
+
+.whatsapp{
+  margin-top:20px;
+  width:100%;
+  padding:12px;
+  font-size:18px;
+  background:#25d366;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  color:#fff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Quintal do Ranch</h1>
+
+<!-- APERITIVOS -->
+<div class="categoria">
+<h3>🥟 Aperitivos</h3>
+
+<div class="item" data-individual="24.99">
+  <div class="nome">Croquete de Aipim com Costela</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$24,99</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<div class="item" data-individual="60">
+  <div class="nome">Contrafilé</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$60,00</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<div class="item" data-individual="23.99">
+  <div class="nome">Dadinho de Tapioca com Geleia de Bacon</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$23,99</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+</div>
+
+<!-- PRATOS -->
+<div class="categoria">
+<h3>🍝 Pratos</h3>
+
+<div class="item" data-individual="40">
+  <div class="nome">Nhoque de Aipim com Ragú de Costela</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$40,00</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<div class="item" data-individual="55">
+  <div class="nome">Nhoque de Aipim com Molho de Camarão</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$55,00</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<div class="item" data-individual="68">
+  <div class="nome">Fettuccine com Molho de Camarão</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$68,00</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<div class="item" data-individual="37" data-dois="60">
+  <div class="nome">Fettuccine com Molho Bechamel</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$37,00</button>
+    <button onclick="selecionar(this,'dois')">Pra Dois R$60</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<div class="item" data-individual="37" data-dois="58">
+  <div class="nome">Fettuccine com Contrafilé</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$37,00</button>
+    <button onclick="selecionar(this,'dois')">Pra Dois R$58</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<div class="item" data-individual="37" data-dois="60">
+  <div class="nome">Ravioli Recheado de Queijo (Tomate ou Bechamel)</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$37,00</button>
+    <button onclick="selecionar(this,'dois')">Pra Dois R$60</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<div class="item" data-individual="37" data-dois="60">
+  <div class="nome">Trouxinha de Calabresa com Queijo</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$37,00</button>
+    <button onclick="selecionar(this,'dois')">Pra Dois R$60</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<div class="item" data-individual="35" data-dois="55">
+  <div class="nome">Yakisoba de Carne</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$35,00</button>
+    <button onclick="selecionar(this,'dois')">Pra Dois R$55</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<div class="item" data-individual="37" data-dois="60">
+  <div class="nome">Yakisoba Misto (Carne e Frango)</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$37,00</button>
+    <button onclick="selecionar(this,'dois')">Pra Dois R$60</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<div class="item" data-individual="38.99" data-dois="68">
+  <div class="nome">Yakisoba de Camarão</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$38,99</button>
+    <button onclick="selecionar(this,'dois')">Pra Dois R$68</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+ 
+  <div class="item" data-individual="35" data-dois="55">
+  <div class="nome">Yakisoba de Frango</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$35,00</button>
+    <button onclick="selecionar(this,'dois')">Pra Dois R$55</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<!-- BEBIDAS -->
+<div class="categoria">
+<h3>🥤 Bebidas</h3>
+
+<div class="item" data-individual="5">
+  <div class="nome">Coca-Cola</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$5,00</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<div class="item" data-individual="5">
+  <div class="nome">Coca-Cola Lata</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$5,00</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<div class="item" data-individual="10">
+  <div class="nome">Coca-Cola 1 Litro</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$10,00</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<div class="item" data-individual="5">
+  <div class="nome">Guaraná Lata</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$5,00</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<div class="item" data-individual="4">
+  <div class="nome">Água Mineral com Gás</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$4,00</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<div class="item" data-individual="4">
+  <div class="nome">Água Mineral sem Gás</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$4,00</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<h2>Cervejas</h2>
+
+<div class="item" data-individual="10">
+  <div class="nome">Heineken</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$10,00</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+  <div class="item" data-individual="5">
+  <div class="nome">Brahma Chopp</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$5,00</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+<h2>Vinhos</h2>
+
+<div class="item" data-individual="12">
+  <div class="nome">Pérgola</div>
+  <div class="opcoes">
+    <button onclick="selecionar(this,'individual')">R$12,00</button>
+  </div>
+  Quantidade:
+  <input type="number" class="quantidade" min="0" value="0" onchange="calcularTotal()">
+</div>
+
+<div class="total">
+Total: R$ <span id="total">0.00</span>
+</div>
+
+<button class="whatsapp" onclick="enviarWhatsApp()">📲 Enviar pedido no WhatsApp</button>
+
+</div>
+
+<script>
+function selecionar(botao,tipo){
+  const item = botao.closest('.item');
+  item.setAttribute('data-tipo',tipo);
+  item.querySelectorAll('button').forEach(b=>b.classList.remove('ativo'));
+  botao.classList.add('ativo');
+  calcularTotal();
+}
+
+function calcularTotal(){
+  let total = 0;
+  document.querySelectorAll('.item').forEach(item=>{
+    const tipo = item.getAttribute('data-tipo');
+    if(!tipo) return;
+    const preco = Number(item.dataset[tipo]);
+    const qtd = Number(item.querySelector('.quantidade').value);
+    total += preco * qtd;
+  });
+  document.getElementById('total').innerText = total.toFixed(2);
+}
+
+function enviarWhatsApp(){
+  let msg = "🧾 *Pedido - Quintal do Ranch*%0A%0A";
+  let total = 0;
+
+  document.querySelectorAll('.item').forEach(item=>{
+    const tipo = item.getAttribute('data-tipo');
+    const qtd = Number(item.querySelector('.quantidade').value);
+    if(tipo && qtd > 0){
+      const nome = item.querySelector('.nome').innerText;
+      const preco = Number(item.dataset[tipo]);
+      msg += `• ${nome} x${qtd} = R$ ${(preco*qtd).toFixed(2)}%0A`;
+      total += preco*qtd;
+    }
+  });
+
+  msg += `%0A*Total: R$ ${total.toFixed(2)}*`;
+  window.open(`https://wa.me/5575991319319?text=${msg}`);
+}
+</script>
+
+</body>
+</html>
